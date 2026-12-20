@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Weighing Booth | The BMI Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="confetti-layer" aria-hidden="true"></div>
+
+<div class="booth-topbar">
+  <a href="index.html" class="back-link">&larr; Back to Ticket</a>
+</div>
+
+<main>
+<section id="booth" class="booth">
+  <p class="eyebrow center">Weighing Booth</p>
+  <h2 class="section-title">Tell Us About Yourself</h2>
+  <p class="section-sub">Pick whichever units feel natural &mdash; the booth speaks both languages.</p>
+
+  <form id="bmiForm" class="bmi-form" novalidate>
+
+    <fieldset class="field-block">
+      <legend>Height</legend>
+      <div class="unit-toggle" role="tablist" aria-label="Height unit">
+        <button type="button" class="unit-btn active" data-unit="cm" data-group="height">Centimetres</button>
+        <button type="button" class="unit-btn" data-unit="ftin" data-group="height">Feet &amp; Inches</button>
+      </div>
+
+      <div class="unit-panel" data-panel="height-cm">
+        <label for="heightCm">Height (cm)</label>
+        <input type="number" id="heightCm" min="50" max="260" step="0.1" placeholder="e.g. 165" inputmode="decimal">
+      </div>
+
+      <div class="unit-panel hidden" data-panel="height-ftin">
+        <div class="two-col">
+          <div>
+            <label for="heightFt">Feet</label>
+            <input type="number" id="heightFt" min="1" max="8" step="1" placeholder="e.g. 5" inputmode="numeric">
+          </div>
+          <div>
+            <label for="heightIn">Inches</label>
+            <input type="number" id="heightIn" min="0" max="11" step="0.1" placeholder="e.g. 6" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="field-block">
+      <legend>Weight</legend>
+      <div class="unit-toggle" role="tablist" aria-label="Weight unit">
+        <button type="button" class="unit-btn active" data-unit="kg" data-group="weight">Kilograms</button>
+        <button type="button" class="unit-btn" data-unit="lb" data-group="weight">Pounds</button>
+      </div>
+
+      <div class="unit-panel" data-panel="weight-kg">
+        <label for="weightKg">Weight (kg)</label>
+        <input type="number" id="weightKg" min="10" max="300" step="0.1" placeholder="e.g. 60" inputmode="decimal">
+      </div>
+
+      <div class="unit-panel hidden" data-panel="weight-lb">
+        <label for="weightLb">Weight (lb)</label>
+        <input type="number" id="weightLb" min="20" max="660" step="0.1" placeholder="e.g. 132" inputmode="decimal">
+      </div>
+    </fieldset>
+
+    <p id="formError" class="form-error hidden" role="alert"></p>
+
+    <button type="submit" class="btn-primary btn-wide">Calculate BMI</button>
+  </form>
+</section>
+
+<div class="zigzag" aria-hidden="true"></div>
+
+<!-- ============ RESULT ============ -->
+<section id="result" class="result hidden">
+  <p class="eyebrow center">Step Back &amp; Behold</p>
+  <h2 class="section-title">Your BMI Result</h2>
+
+  <div class="gauge-stage">
+    <div class="gauge">
+      <div class="gauge-arc"></div>
+      <div class="gauge-needle" id="gaugeNeedle"></div>
+      <div class="gauge-hub"></div>
+      <span class="gauge-bell" id="gaugeBell"></span>
+    </div>
+    <div class="bmi-readout">
+      <span id="bmiValue">--</span>
+      <span class="bmi-unit">kg/m&sup2;</span>
+    </div>
+  </div>
+
+  <p class="category-name" id="categoryName">&mdash;</p>
+  <p class="category-desc" id="categoryDesc"></p>
+
+  <div class="zone-badge" id="zoneBadge"></div>
+
+  <div class="range-bar-wrap">
+    <div class="range-bar">
+      <span class="seg seg-1"></span><span class="seg seg-2"></span><span class="seg seg-3"></span><span class="seg seg-4"></span><span class="seg seg-5"></span>
+      <div class="range-marker" id="rangeMarker">&#9650;</div>
+    </div>
+    <div class="range-labels">
+      <span></span><span>Goldilocks</span><span>Cuddle</span><span>Champion</span><span>Boss</span>
+    </div>
+  </div>
+
+  <div class="mission-box">
+    <p class="mission-label">Today&rsquo;s Mission</p>
+    <p class="mission-text" id="missionText">&mdash;</p>
+  </div>
+
+  <div class="stat-cards">
+    <div class="stat-card">
+      <h3>Ideal Weight Range</h3>
+      <p id="idealWeight">--</p>
+      <span class="stat-note">to sit in the Goldilocks Zone at your height</span>
+    </div>
+    <div class="stat-card">
+      <h3>BMI Prime</h3>
+      <p id="bmiPrime">--</p>
+      <span class="stat-note">1.0 = the exact upper edge of &ldquo;normal&rdquo;</span>
+    </div>
+  </div>
+
+  <div class="result-actions">
+    <button type="button" id="saveBtn" class="btn-ghost">📌 Save to History</button>
+    <button type="button" id="printBtn" class="btn-ghost">🎟️ Print My Ticket</button>
+  </div>
+</section>
+
+<div class="zigzag" aria-hidden="true"></div>
+
+<!-- ============ TIPS ============ -->
+<section id="tips" class="tips hidden">
+  <p class="eyebrow center">Health Tips</p>
+  <h2 class="section-title">Tips From the Booth</h2>
+  <ul id="tipsList" class="tips-list"></ul>
+  <p class="disclaimer">These are friendly suggestions, not medical orders &mdash; for real advice, talk to an actual doctor.</p>
+</section>
+
+<div class="zigzag" aria-hidden="true"></div>
+
+<!-- ============ HISTORY ============ -->
+<section id="history" class="history">
+  <p class="eyebrow center">The Logbook</p>
+  <h2 class="section-title">Your Calculations visits</h2>
+  <div id="historyList" class="history-list">
+    <p class="empty-msg">No visits yet &mdash; calculate your BMI above to start a record.</p>
+  </div>
+  <button type="button" id="clearHistory" class="btn-ghost small hidden">Clear History</button>
+</section>
+</main>
+
+<footer class="footer">
+  <p>Built for the AI &middot; 2nd Year Internship Project &mdash; Scrumdigital &times; SKIT</p>
+  <p class="footer-note">BMI is a quick screening tool based on height and weight only &mdash; it doesn&rsquo;t measure body composition, and it isn&rsquo;t a diagnosis. Always check in with a qualified doctor for real medical guidance.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
